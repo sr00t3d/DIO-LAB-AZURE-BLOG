@@ -33,3 +33,6 @@ ACR_NAME="myuniqueacr123" ./run.sh
 
 ### Container App Deployment
 ![Container App Deployment](assets/containerapp-create.jpg)
+
+### Live Application
+![Live Application](assets/live-app.jpg)
