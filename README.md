@@ -25,3 +25,11 @@ ACR_NAME="myuniqueacr123" ./run.sh
 | `IMAGE_NAME` | `azure-blog-app` | Docker image name |
 | `ENV_NAME` | `azure-blog-env` | Container Apps environment name |
 | `APP_NAME` | `azure-blog-app` | Container App name |
+
+## Screenshots
+
+### Container Apps Environment Creation
+![Container Apps Environment Creation](assets/containerapp-env-create.jpg)
+
+### Container App Deployment
+![Container App Deployment](assets/containerapp-create.jpg)
