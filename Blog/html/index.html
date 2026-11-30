@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pata Verde Petshop — Banho, tosa, veterinário e creche</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6faf7;
+            --surface: #fff;
+            --ink: #16261e;
+            --muted: #4f6258;
+            --green: #1f5c43;
+            --green-d: #14412f;
+            --sun: #f6b93b;
+            --mint: #dcefe4;
+            --line: #d5e3da;
+            --on-green: #fff;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0f1a15;
+                --surface: #16251d;
+                --ink: #eaf3ee;
+                --muted: #a3b8ad;
+                --green: #4fb58a;
+                --green-d: #8ad6b2;
+                --mint: #1b3026;
+                --line: #264236;
+                --on-green: #0b1912;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0f1a15;
+            --surface: #16251d;
+            --ink: #eaf3ee;
+            --muted: #a3b8ad;
+            --green: #4fb58a;
+            --green-d: #8ad6b2;
+            --mint: #1b3026;
+            --line: #264236;
+            --on-green: #0b1912;
+            color-scheme: dark
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 17px/1.6 Nunito, system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Fredoka, system-ui, sans-serif;
+            line-height: 1.1;
+            margin: 0;
+            letter-spacing: -.01em
+        }
+
+        a {
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--sun);
+            outline-offset: 3px;
+            border-radius: 8px
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 22px
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: color-mix(in srgb, var(--bg) 90%, transparent);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 16px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font: 600 22px Fredoka, sans-serif;
+            text-decoration: none;
+            color: var(--green)
+        }
+
+        .logo svg {
+            width: 34px;
+            height: 34px
+        }
+
+        nav ul {
+            display: flex;
+            gap: 26px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-weight: 700
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--muted)
+        }
+
+        nav a:hover {
+            color: var(--green)
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--green);
+            color: var(--on-green);
+            padding: 13px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 0;
+            transition: transform .15s, background .15s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: var(--green-d)
+        }
+
+        .btn.sun {
+            background: var(--sun);
+            color: #2a2000
+        }
+
+        .btn.sun:hover {
+            background: #ffc94f
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--ink);
+            border: 2px solid var(--line)
+        }
+
+        .hero {
+            padding: 64px 0 40px;
+            overflow: hidden
+        }
+
+        .hero .wrap {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 68px);
+            font-weight: 700
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            background: var(--sun);
+            color: #2a2000;
+            padding: 0 14px;
+            border-radius: 18px;
+            transform: rotate(-2deg)
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 19px;
+            max-width: 30em;
+            margin: 22px 0 30px
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .proof {
+            display: flex;
+            gap: 28px;
+            margin-top: 36px;
+            color: var(--muted);
+            font-size: 15px
+        }
+
+        .proof b {
+            display: block;
+            font: 600 28px Fredoka, sans-serif;
+            color: var(--green)
+        }
+
+        .art {
+            position: relative;
+            aspect-ratio: 1;
+            max-width: 460px;
+            margin-left: auto;
+            width: 100%
+        }
+
+        .art .blob {
+            position: absolute;
+            inset: 4%;
+            background: var(--mint);
+            border-radius: 44% 56% 52% 48%/50% 44% 56% 50%
+        }
+
+        .art svg {
+            position: relative;
+            width: 100%;
+            height: 100%
+        }
+
+        .tag {
+            position: absolute;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 10px 26px rgba(20, 60, 40, .14)
+        }
+
+        .tag.a {
+            left: -2%;
+            bottom: 16%
+        }
+
+        .tag.b {
+            right: 0;
+            top: 8%
+        }
+
+        section {
+            padding: 76px 0
+        }
+
+        .head {
+            max-width: 560px;
+            margin-bottom: 38px
+        }
+
+        .head h2 {
+            font-size: clamp(30px, 4vw, 44px)
+        }
+
+        .head p {
+            color: var(--muted);
+            margin: 12px 0 0
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px
+        }
+
+        .svc {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            padding: 26px
+        }
+
+        .svc:nth-child(2) {
+            border-radius: 26px 26px 80px 26px
+        }
+
+        .svc:nth-child(3) {
+            border-radius: 26px 80px 26px 26px
+        }
+
+        .ico {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            background: var(--mint);
+            display: grid;
+            place-items: center;
+            font-size: 28px;
+            margin-bottom: 16px
+        }
+
+        .svc h3 {
+            font-size: 22px;
+            margin-bottom: 8px
+        }
+
+        .svc p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 15.5px
+        }
+
+        .band {
+            background: var(--green);
+            color: var(--on-green);
+            border-radius: 36px;
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 34px;
+            align-items: center
+        }
+
+        .band h2 {
+            font-size: clamp(28px, 3.6vw, 40px)
+        }
+
+        .band p {
+            opacity: .9;
+            margin: 12px 0 22px
+        }
+
+        .plans {
+            display: grid;
+            gap: 12px
+        }
+
+        .plan {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, .12);
+            border-radius: 18px;
+            padding: 16px 20px;
+            font-weight: 700
+        }
+
+        :root[data-theme="dark"] .plan,
+        :root:not([data-theme="light"]) .plan {
+            background: rgba(0, 0, 0, .18)
+        }
+
+        .plan small {
+            display: block;
+            font-weight: 400;
+            opacity: .85
+        }
+
+        .plan em {
+            font: 600 24px Fredoka, sans-serif;
+            font-style: normal;
+            color: var(--sun)
+        }
+
+        .quotes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .q {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 26px
+        }
+
+        .q p {
+            margin: 0 0 18px
+        }
+
+        .q b {
+            display: block
+        }
+
+        .q span {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .stars {
+            color: var(--sun);
+            letter-spacing: 2px;
+            margin-bottom: 10px
+        }
+
+        .visit {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 34px;
+            background: var(--mint);
+            border-radius: 36px;
+            padding: 48px
+        }
+
+        .visit h2 {
+            font-size: clamp(28px, 3.6vw, 40px);
+            margin-bottom: 14px
+        }
+
+        .visit dl {
+            margin: 0;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px 22px
+        }
+
+        .visit dt {
+            font-weight: 700;
+            color: var(--green)
+        }
+
+        .visit dd {
+            margin: 0
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 24px
+        }
+
+        label {
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            font: inherit;
+            margin-top: 4px
+        }
+
+        form .ok {
+            display: none;
+            color: var(--green);
+            font-weight: 700;
+            margin: 0
+        }
+
+        footer {
+            padding: 36px 0 46px;
+            color: var(--muted);
+            font-size: 15px
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--line);
+            padding-top: 26px
+        }
+
+        @keyframes wag {
+
+            0%,
+            100% {
+                transform: rotate(0)
+            }
+
+            50% {
+                transform: rotate(14deg)
+            }
+        }
+
+        #tail {
+            transform-origin: 320px 330px;
+            animation: wag 1s ease-in-out 3
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            #tail {
+                animation: none
+            }
+
+            .btn {
+                transition: none
+            }
+        }
+
+        @media (max-width:900px) {
+            nav {
+                display: none
+            }
+
+            .hero .wrap,
+            .band,
+            .visit {
+                grid-template-columns: 1fr
+            }
+
+            .art {
+                margin: 0 auto;
+                max-width: 360px
+            }
+
+            .services {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .quotes {
+                grid-template-columns: 1fr
+            }
+
+            .band,
+            .visit {
+                padding: 30px 22px;
+                border-radius: 28px
+            }
+        }
+
+        @media (max-width:520px) {
+            .services {
+                grid-template-columns: 1fr
+            }
+
+            .svc:nth-child(n) {
+                border-radius: 26px
+            }
+
+            .proof {
+                gap: 18px
+            }
+
+            section {
+                padding: 56px 0
+            }
+        }
+
+        #gl {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none
+        }
+
+        @media (pointer:fine) {
+            * {
+                cursor: none !important
+            }
+        }
+
+        #intro {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: #fff;
+            background: radial-gradient(circle at 50% 45%, #1f5c43, #0a1a13 70%);
+            animation: out 1s 3.2s forwards
+        }
+
+        #intro::before,
+        #intro::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 12vh;
+            background: #000;
+            animation: bar 1.2s 3.1s forwards
+        }
+
+        #intro::before {
+            top: 0
+        }
+
+        #intro::after {
+            bottom: 0
+        }
+
+        #intro h2 {
+            font-size: clamp(46px, 10vw, 110px);
+            font-weight: 700;
+            animation: dolly 3.4s ease-out both
+        }
+
+        #intro p {
+            margin: 10px 0 0;
+            letter-spacing: .3em;
+            opacity: .8;
+            animation: fade 1.6s .9s both
+        }
+
+        #intro svg {
+            width: 72px;
+            margin-bottom: 14px;
+            animation: fade 1s both
+        }
+
+        @keyframes dolly {
+            from {
+                transform: scale(.8);
+                opacity: 0;
+                filter: blur(10px)
+            }
+
+            30% {
+                opacity: 1;
+                filter: blur(0)
+            }
+
+            to {
+                transform: scale(1.12)
+            }
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: .85;
+                transform: none
+            }
+        }
+
+        @keyframes out {
+            to {
+                opacity: 0;
+                visibility: hidden
+            }
+        }
+
+        @keyframes bar {
+            to {
+                height: 0
+            }
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(34px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .hero h1 {
+            animation: rise 1s 3.3s cubic-bezier(.2, .7, .2, 1) both
+        }
+
+        .hero p {
+            animation: rise 1s 3.5s cubic-bezier(.2, .7, .2, 1) both
+        }
+
+        .hero .cta {
+            animation: rise 1s 3.7s cubic-bezier(.2, .7, .2, 1) both
+        }
+
+        .hero .proof {
+            animation: rise 1s 3.9s cubic-bezier(.2, .7, .2, 1) both
+        }
+
+        .hero .art {
+            animation: rise 1.4s 3.4s cubic-bezier(.2, .7, .2, 1) both
+        }
+
+        #cat {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 110px;
+            height: 82px;
+            z-index: 90;
+            pointer-events: none;
+            will-change: transform
+        }
+
+        #catin {
+            width: 100%;
+            height: 100%
+        }
+
+        #cat svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible
+        }
+
+        .lg {
+            transform-box: fill-box;
+            transform-origin: 50% 0
+        }
+
+        .walk .lg.a {
+            animation: sw .28s infinite alternate
+        }
+
+        .walk .lg.b {
+            animation: sw .28s infinite alternate-reverse
+        }
+
+        .walk svg {
+            animation: bob .28s infinite alternate
+        }
+
+        .pounce svg {
+            animation: hop .7s infinite
+        }
+
+        #tailc {
+            transform-box: fill-box;
+            transform-origin: 100% 100%;
+            animation: tw 1.6s ease-in-out infinite alternate
+        }
+
+        @keyframes sw {
+            from {
+                transform: rotate(-26deg)
+            }
+
+            to {
+                transform: rotate(26deg)
+            }
+        }
+
+        @keyframes bob {
+            to {
+                transform: translateY(-4px)
+            }
+        }
+
+        @keyframes hop {
+
+            0%,
+            55%,
+            100% {
+                transform: translateY(0)
+            }
+
+            30% {
+                transform: translateY(-26px) rotate(-6deg)
+            }
+        }
+
+        @keyframes tw {
+            from {
+                transform: rotate(-12deg)
+            }
+
+            to {
+                transform: rotate(14deg)
+            }
+        }
+
+        #rato {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 44px;
+            z-index: 95;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .3s;
+            will-change: transform
+        }
+
+        #ratin svg {
+            width: 100%;
+            display: block
+        }
+
+        #rato.scared svg {
+            animation: shiv .12s infinite alternate
+        }
+
+        @keyframes shiv {
+            from {
+                transform: translate(-1.5px, 0) rotate(-3deg)
+            }
+
+            to {
+                transform: translate(1.5px, 0) rotate(3deg)
+            }
+        }
+
+        @media (pointer:coarse) {
+            #rato {
+                display: none
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            #intro {
+                display: none
+            }
+
+            .hero * {
+                animation: none !important
+            }
+
+            #cat svg,
+            #tailc {
+                animation: none !important
+            }
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            font: inherit;
+            margin-top: 4px;
+            resize: vertical
+        }
+
+        .mural {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 24px;
+            align-items: start
+        }
+
+        .mural form {
+            border: 1px solid var(--line)
+        }
+
+        .plist {
+            display: grid;
+            gap: 14px;
+            max-height: 560px;
+            overflow-y: auto;
+            padding-right: 4px
+        }
+
+        .post {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 20px 22px
+        }
+
+        .post h3 {
+            font-size: 20px;
+            color: var(--green)
+        }
+
+        .post small {
+            color: var(--muted)
+        }
+
+        .post p {
+            margin: 10px 0 12px;
+            overflow-wrap: anywhere
+        }
+
+        .post button {
+            background: none;
+            border: 0;
+            color: var(--muted);
+            font: inherit;
+            font-weight: 700;
+            padding: 0;
+            text-decoration: underline
+        }
+
+        .post button:hover {
+            color: var(--ink)
+        }
+
+        .empty {
+            background: var(--mint);
+            border-radius: 22px;
+            padding: 28px;
+            margin: 0;
+            color: var(--muted)
+        }
+
+        @media (max-width:900px) {
+            .mural {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="intro" aria-hidden="true">
+        <div><svg viewBox="0 0 40 40">
+                <g fill="#f6b93b">
+                    <ellipse cx="20" cy="25" rx="7" ry="6" />
+                    <ellipse cx="11.5" cy="18" rx="3" ry="3.8" />
+                    <ellipse cx="17" cy="12" rx="3" ry="3.8" />
+                    <ellipse cx="23" cy="12" rx="3" ry="3.8" />
+                    <ellipse cx="28.5" cy="18" rx="3" ry="3.8" />
+                </g>
+            </svg>
+            <h2>Pata Verde</h2>
+            <p>PETSHOP</p>
+        </div>
+    </div>
+    <div id="cat" aria-hidden="true">
+        <div id="catin"><svg viewBox="0 0 120 90">
+                <g id="tailc">
+                    <path d="M24 52C2 50-2 22 14 14" fill="none" stroke="#d9822f" stroke-width="9"
+                        stroke-linecap="round" />
+                </g>
+                <rect class="lg b" x="30" y="62" width="9" height="22" rx="4.5" fill="#c9731f" />
+                <rect class="lg a" x="44" y="62" width="9" height="22" rx="4.5" fill="#e8944a" />
+                <ellipse cx="56" cy="52" rx="35" ry="20" fill="#f0a04b" />
+                <path d="M44 34v12M56 32v14M68 34v12" stroke="#d9822f" stroke-width="4" stroke-linecap="round" />
+                <rect class="lg a" x="70" y="62" width="9" height="22" rx="4.5" fill="#c9731f" />
+                <rect class="lg b" x="82" y="62" width="9" height="22" rx="4.5" fill="#e8944a" />
+                <path d="M78 26l4-20 14 12zM104 26l8-18 4 22z" fill="#f0a04b" />
+                <path d="M84 20l2-9 6 6z" fill="#f2788c" />
+                <circle cx="96" cy="38" r="21" fill="#f0a04b" />
+                <ellipse cx="100" cy="46" rx="12" ry="9" fill="#fbe3c2" />
+                <ellipse cx="90" cy="35" rx="3" ry="4.2" fill="#16261e" />
+                <ellipse cx="106" cy="35" rx="3" ry="4.2" fill="#16261e" />
+                <circle cx="91" cy="33.5" r="1.2" fill="#fff" />
+                <circle cx="107" cy="33.5" r="1.2" fill="#fff" />
+                <path d="M97 43l6 0-3 4z" fill="#f2788c" />
+                <path d="M100 47q-4 4-8 1M100 47q4 4 8 1" fill="none" stroke="#16261e" stroke-width="1.6"
+                    stroke-linecap="round" />
+                <path d="M112 44l12-3M112 47l12 2" stroke="#16261e" stroke-width="1.2" stroke-linecap="round" />
+            </svg></div>
+    </div>
+    <div id="rato" aria-hidden="true">
+        <div id="ratin"><svg viewBox="0 0 64 40">
+                <path d="M12 24C0 24 2 8 10 6" fill="none" stroke="#e8a0ae" stroke-width="3" stroke-linecap="round" />
+                <ellipse cx="28" cy="26" rx="20" ry="11" fill="#a9b0b8" />
+                <ellipse cx="48" cy="24" rx="11" ry="8" fill="#b9c0c7" />
+                <circle cx="44" cy="14" r="7" fill="#e8a0ae" stroke="#a9b0b8" stroke-width="2" />
+                <circle cx="50" cy="22" r="1.8" fill="#16261e" />
+                <circle cx="59" cy="25" r="2.4" fill="#f2788c" />
+                <rect x="22" y="33" width="5" height="4" rx="2" fill="#e8a0ae" />
+                <rect x="38" y="33" width="5" height="4" rx="2" fill="#e8a0ae" />
+            </svg></div>
+    </div>
+    <header>
+        <div class="wrap nav">
+            <a class="logo" href="#topo" aria-label="Pata Verde"><svg viewBox="0 0 40 40" aria-hidden="true">
+                    <circle cx="20" cy="20" r="20" fill="#1f5c43" />
+                    <g fill="#f6b93b">
+                        <ellipse cx="20" cy="25" rx="7" ry="6" />
+                        <ellipse cx="11.5" cy="18" rx="3" ry="3.8" />
+                        <ellipse cx="17" cy="12" rx="3" ry="3.8" />
+                        <ellipse cx="23" cy="12" rx="3" ry="3.8" />
+                        <ellipse cx="28.5" cy="18" rx="3" ry="3.8" />
+                    </g>
+                </svg>Pata Verde</a>
+            <nav aria-label="Principal">
+                <ul>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#clube">Clube</a></li>
+                    <li><a href="#depoimentos">Tutores</a></li>
+                    <li><a href="#posts">Mural</a></li>
+                    <li><a href="#visita">Visite</a></li>
+                </ul>
+            </nav>
+            <a class="btn" href="#visita">Agendar banho</a>
+        </div>
+    </header>
+
+    <main id="topo">
+        <div class="hero">
+            <div class="wrap">
+                <div>
+                    <h1>Seu pet merece <span>carinho</span> de verdade.</h1>
+                    <p>Banho e tosa, consultas veterinárias, creche e tudo para o dia a dia do seu cão ou gato, com
+                        gente que ama bicho de verdade.</p>
+                    <div class="cta"><a class="btn sun" href="#visita">Agendar horário</a><a class="btn ghost"
+                            href="#servicos">Ver serviços</a></div>
+                    <div class="proof">
+                        <div><b>12 anos</b>cuidando de pets</div>
+                        <div><b>4,9 ★</b>avaliação dos tutores</div>
+                        <div><b>8 mil+</b>pets atendidos</div>
+                    </div>
+                </div>
+                <div class="art">
+                    <div class="blob"></div>
+                    <svg viewBox="0 0 400 400" role="img" aria-label="Ilustração de um cachorro feliz">
+                        <path id="tail" d="M318 330c34-6 46-44 30-74" fill="none" stroke="#c8873a" stroke-width="22"
+                            stroke-linecap="round" />
+                        <ellipse cx="200" cy="330" rx="118" ry="64" fill="#e0a25a" />
+                        <ellipse cx="200" cy="335" rx="62" ry="44" fill="#f4d9ae" />
+                        <ellipse cx="128" cy="388" rx="30" ry="14" fill="#c8873a" />
+                        <ellipse cx="272" cy="388" rx="30" ry="14" fill="#c8873a" />
+                        <path d="M88 150c-40 10-50 90-26 118 22 14 52-10 54-50z" fill="#a8672b" />
+                        <path d="M312 150c40 10 50 90 26 118-22 14-52-10-54-50z" fill="#a8672b" />
+                        <circle cx="200" cy="190" r="104" fill="#e0a25a" />
+                        <ellipse cx="200" cy="230" rx="62" ry="50" fill="#f4d9ae" />
+                        <circle cx="160" cy="178" r="13" fill="#16261e" />
+                        <circle cx="240" cy="178" r="13" fill="#16261e" />
+                        <circle cx="164" cy="173" r="4.5" fill="#fff" />
+                        <circle cx="244" cy="173" r="4.5" fill="#fff" />
+                        <ellipse cx="200" cy="212" rx="22" ry="15" fill="#16261e" />
+                        <path d="M200 227v16M200 243c-12 14-30 12-36 2M200 243c12 14 30 12 36 2" fill="none"
+                            stroke="#16261e" stroke-width="5" stroke-linecap="round" />
+                        <path d="M186 250q14 34 28 0z" fill="#f2788c" />
+                        <rect x="132" y="290" width="136" height="22" rx="11" fill="#1f5c43" />
+                        <circle cx="200" cy="318" r="12" fill="#f6b93b" />
+                    </svg>
+                    <div class="tag b">🛁 Banho com hora marcada</div>
+                    <div class="tag a">🩺 Veterinário todo dia</div>
+                </div>
+            </div>
+        </div>
+
+        <section id="servicos">
+            <div class="wrap">
+                <div class="head">
+                    <h2>Tudo para o seu pet em um só lugar</h2>
+                    <p>Atendimento calmo, sem gaiolas apertadas e com aviso por WhatsApp em cada etapa.</p>
+                </div>
+                <div class="services">
+                    <article class="svc">
+                        <div class="ico">🛁</div>
+                        <h3>Banho e tosa</h3>
+                        <p>Produtos hipoalergênicos, secagem em baixo ruído e tosa higiênica ou na raça.</p>
+                    </article>
+                    <article class="svc">
+                        <div class="ico">🩺</div>
+                        <h3>Veterinário</h3>
+                        <p>Consultas, vacinas, exames e retornos com veterinários clínicos e dermatologistas.</p>
+                    </article>
+                    <article class="svc">
+                        <div class="ico">🎾</div>
+                        <h3>Creche e hotelzinho</h3>
+                        <p>Brincadeira supervisionada, passeios e diárias com câmeras para você acompanhar.</p>
+                    </article>
+                    <article class="svc">
+                        <div class="ico">🦴</div>
+                        <h3>Loja e ração</h3>
+                        <p>Rações premium e naturais, petiscos, camas e brinquedos, com entrega no mesmo dia.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="clube" style="padding-top:0">
+            <div class="wrap">
+                <div class="band">
+                    <div>
+                        <h2>Clube Pata Verde</h2>
+                        <p>Banhos mensais, 10% em ração e prioridade na agenda por um valor fixo. Cancele quando quiser.
+                        </p><a class="btn sun" href="#visita">Quero entrar no clube</a>
+                    </div>
+                    <div class="plans">
+                        <div class="plan"><span>Pet pequeno<small>2 banhos por mês</small></span><em>R$ 89</em></div>
+                        <div class="plan"><span>Pet médio<small>2 banhos por mês</small></span><em>R$ 119</em></div>
+                        <div class="plan"><span>Pet grande<small>4 banhos por mês + consulta</small></span><em>R$
+                                249</em></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="depoimentos" style="padding-top:0">
+            <div class="wrap">
+                <div class="head">
+                    <h2>Quem confia, volta</h2>
+                </div>
+                <div class="quotes">
+                    <div class="q">
+                        <div class="stars">★★★★★</div>
+                        <p>A Mel é super ansiosa e sempre sai de lá feliz. Eles mandam foto no meio do banho, é lindo.
+                        </p><b>Camila R.</b><span>tutora da Mel, golden</span>
+                    </div>
+                    <div class="q">
+                        <div class="stars">★★★★★</div>
+                        <p>Levei meu gato resgatado para consulta e a equipe teve uma paciência incrível. Atendimento
+                            nota 10.</p><b>Rafael S.</b><span>tutor do Tico, SRD</span>
+                    </div>
+                    <div class="q">
+                        <div class="stars">★★★★★</div>
+                        <p>Uso a creche toda semana. O Bob chega correndo e volta cansado e tranquilo.</p><b>Juliana
+                            M.</b><span>tutora do Bob, pug</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="posts" style="padding-top:0">
+            <div class="wrap">
+                <div class="head">
+                    <h2>Mural dos tutores</h2>
+                    <p>Conte como foi a visita do seu pet ou deixe uma dica. Os posts ficam salvos neste navegador.</p>
+                </div>
+                <div class="mural">
+                    <form id="pf">
+                        <label>Seu nome<input required name="a" maxlength="40" autocomplete="name"></label>
+                        <label>Nome do pet<input required name="p" maxlength="40"></label>
+                        <label>Seu post<textarea required name="m" maxlength="280" rows="4"></textarea></label>
+                        <button class="btn" type="submit">Publicar post</button>
+                    </form>
+                    <div id="pl" class="plist" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="visita" style="padding-top:0">
+            <div class="wrap">
+                <div class="visit">
+                    <div>
+                        <h2>Agende e venha conhecer</h2>
+                        <dl>
+                            <dt>Endereço</dt>
+                            <dd>Av. das Palmeiras, 450, Centro</dd>
+                            <dt>Seg a sex</dt>
+                            <dd>8h às 19h</dd>
+                            <dt>Sábado</dt>
+                            <dd>8h às 17h</dd>
+                            <dt>WhatsApp</dt>
+                            <dd>(92) 99999-0000</dd>
+                        </dl>
+                    </div>
+                    <form id="f">
+                        <label>Seu nome<input required name="n" autocomplete="name"></label>
+                        <label>Serviço<select name="s">
+                                <option>Banho e tosa</option>
+                                <option>Consulta veterinária</option>
+                                <option>Creche</option>
+                                <option>Clube Pata Verde</option>
+                            </select></label>
+                        <label>Data preferida<input type="date" name="d" required></label>
+                        <button class="btn" type="submit">Pedir horário</button>
+                        <p class="ok" id="ok" role="status">Pedido enviado! Confirmamos por WhatsApp em até 1 hora.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap"><span>© 2026 Pata Verde Petshop</span><span>Feito com carinho para tutores e seus pets</span>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); document.getElementById('ok').style.display = 'block'; this.reset(); });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        (function () {
+            var fine = matchMedia('(pointer:fine)').matches, rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+            var mx = innerWidth * .7, my = innerHeight * .6, vx = 0, last = 0, cx = 90, cy = innerHeight - 70, dc = 1, dr = 1;
+            var cat = document.getElementById('cat'), ci = document.getElementById('catin'), rt = document.getElementById('rato'), ri = document.getElementById('ratin');
+            addEventListener('pointermove', function (e) { vx = e.clientX - mx; mx = e.clientX; my = e.clientY; last = performance.now(); if (fine) rt.style.opacity = 1; if (Math.abs(vx) > 1) dr = vx > 0 ? 1 : -1 });
+            function tick(t) {
+                var dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy), w = false;
+                if (d > 85) { var st = Math.min((d - 85) * .07 + 1.5, 13); cx += dx / d * st; cy += dy / d * st; w = true }
+                if (Math.abs(dx) > 6) dc = dx > 0 ? 1 : -1;
+                cat.style.transform = 'translate(' + (cx - 55) + 'px,' + (cy - 66) + 'px)';
+                ci.style.transform = 'scaleX(' + dc + ')';
+                cat.classList.toggle('walk', w);
+                cat.classList.toggle('pounce', !w && d < 120 && t - last > 1500);
+                rt.style.transform = 'translate(' + (mx - 22) + 'px,' + (my - 14) + 'px)';
+                ri.style.transform = 'scaleX(' + dr + ')';
+                rt.classList.toggle('scared', d < 140);
+                requestAnimationFrame(tick)
+            }
+            requestAnimationFrame(tick);
+
+            if (!window.THREE || rm) return;
+            var c = document.getElementById('gl'), R = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: true });
+            R.setPixelRatio(Math.min(devicePixelRatio, 2));
+            var S = new THREE.Scene(), C = new THREE.PerspectiveCamera(50, 1, .1, 100);
+            S.add(new THREE.AmbientLight(0xffffff, .85)); var L = new THREE.DirectionalLight(0xffffff, .9); L.position.set(4, 6, 8); S.add(L);
+            var M = [0x1f5c43, 0xf6b93b, 0x4fb58a].map(function (k) { return new THREE.MeshStandardMaterial({ color: k, roughness: .45, transparent: true, opacity: .32 }) });
+            function paw(m) {
+                var g = new THREE.Group(), p = new THREE.Mesh(new THREE.SphereGeometry(.7, 20, 16), m); p.scale.set(1.25, 1, .7); p.position.y = -.5; g.add(p);
+                [[-1.15, .5], [-.42, 1.15], [.42, 1.15], [1.15, .5]].forEach(function (a) { var t = new THREE.Mesh(new THREE.SphereGeometry(.33, 16, 12), m); t.scale.z = .7; t.position.set(a[0], a[1], 0); g.add(t) }); return g
+            }
+            var P = [];
+            for (var i = 0; i < 26; i++) {
+                var g = paw(M[i % 3]), s = .6 + Math.random() * .9; g.scale.setScalar(s);
+                g.position.set((Math.random() - .5) * 28, 6 - Math.random() * 52, -7 + Math.random() * 9);
+                g.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+                g.userData = { sp: .2 + Math.random() * .5, y0: g.position.y, ph: Math.random() * 6 }; S.add(g); P.push(g)
+            }
+            function rs() { C.aspect = innerWidth / innerHeight; C.updateProjectionMatrix(); R.setSize(innerWidth, innerHeight, false) }
+            rs(); addEventListener('resize', rs);
+            var sy = 0, t0 = performance.now();
+            addEventListener('scroll', function () { sy = scrollY }, { passive: true });
+            function loop(now) {
+                var e = (now - t0) / 1000, k = Math.min(e / 4, 1), ez = 1 - Math.pow(1 - k, 3);
+                var z = 26 - 12 * ez;
+                C.position.set(((mx / innerWidth) - .5) * 3, -sy * .012 + ((.5 - my / innerHeight)) * 1.5, z);
+                C.rotation.z = (1 - ez) * .25;
+                P.forEach(function (g) { var u = g.userData; g.rotation.x += .003 * u.sp; g.rotation.y += .006 * u.sp; g.position.y = u.y0 + Math.sin(e * u.sp + u.ph) * .5 });
+                R.render(S, C); requestAnimationFrame(loop)
+            }
+            requestAnimationFrame(loop);
+            setTimeout(function () { var n = document.getElementById('intro'); if (n) n.remove() }, 4400);
+        })();
+    </script>
+    <script>
+        (function () {
+            var K = 'pataverde_posts', f = document.getElementById('pf'), l = document.getElementById('pl');
+            function load() { try { var a = JSON.parse(localStorage.getItem(K)); return Array.isArray(a) ? a : [] } catch (e) { return [] } }
+            function save(a) { try { localStorage.setItem(K, JSON.stringify(a)) } catch (e) { } }
+            function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n }
+            function render() {
+                var a = load(); l.textContent = '';
+                if (!a.length) { l.appendChild(el('p', 'empty', 'Nenhum post ainda. Escreva o primeiro no formulário.')); return }
+                a.forEach(function (x) {
+                    var d = el('article', 'post'), b = el('button', '', 'Excluir post');
+                    d.appendChild(el('h3', '', x.pet));
+                    d.appendChild(el('small', '', 'por ' + x.autor + ' em ' + new Date(x.t).toLocaleDateString('pt-BR')));
+                    d.appendChild(el('p', '', x.msg));
+                    b.type = 'button'; b.addEventListener('click', function () { save(load().filter(function (y) { return y.t !== x.t })); render() });
+                    d.appendChild(b); l.appendChild(d)
+                })
+            }
+            f.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var a = load();
+                a.unshift({ t: Date.now(), autor: f.a.value.trim(), pet: f.p.value.trim(), msg: f.m.value.trim() });
+                save(a); f.reset(); render()
+            });
+            render();
+        })();
+    </script>
+</body>
+
+</html>
